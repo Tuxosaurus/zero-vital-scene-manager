@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Zero Vital scene manager</title>
+  <link rel="icon" href="./scenes/img/favicon.png" sizes="48x48" type="image/png">
+  <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+  <h1><span class="red">Z</span><span class="yellow">V</span> scene manager</h1>
+  <form id="create-config-file" action="" novalidate>
+    <fieldset aria-labelledby="title-1">
+      <h2 id="title-1">Jeu, event, etc.</h2>
+      <div>
+        <label for="event-before">Message avant le stream</label>
+        <input id="event-before" type="text" name="event-before" value="Le stream commence bientôt.">
+        <label for="event-after">Message après le stream</label>
+        <input id="event-after" type="text" name="event-after" value="C’est fini ! Merci d’avoir regardé !">
+        <label for="event-pause">Message pendant la pause</label>
+        <input id="event-pause" type="text" name="event-pause" value="La suite dans quelques instants.">
+      </div>
+      <div class="columns">
+        <div>
+          <label for="game">Jeu</label>
+          <select id="game" name="game">
+            <option value="">Vide</option>
+          </select>
+          <label for="event-name">Nom de l’event</label>
+          <input id="event-name" type="text" name="event-name" placeholder="Ex : Ranking, Session, Road to HFS">
+          <label for="event-phase">Phase en cours</label>
+          <input id="event-phase" type="text" name="event-phase" placeholder="Ex : Grande finale, Losers round 1">
+        </div>
+        <div>
+          <label for="event-rules">Règles</label>
+          <input id="event-rules" type="text" name="event-rules" placeholder="Ex : FT2, BO7">
+          <label for="hosts">Commentateurs</label>
+          <input id="hosts" type="text" name="hosts" placeholder="Ex : Michel & Vegeta">
+        </div>
+      </div>
+    </fieldset>
+    <div class="columns">
+      <fieldset aria-labelledby="title-2">
+        <h2><span id="title-2">Joueur 1 (gauche)</span>
+          <button id="left-side-reset" onclick="resetAll('left')" type="button"
+            aria-label="Reset (Réinitialiser)">Reset</button>
+        </h2>
+        <div class="score">
+          <div>
+            <label for="left-name">Nom du joueur</label>
+            <input id="left-name" type="text" name="left-name">
+          </div>
+          <div>
+            <label for="left-flag">Drapeau</label>
+            <select id="left-flag" name="left-flag">
+              <option value="">Vide</option>
+            </select>
+          </div>
+        </div>
+        <div class="score">
+          <div>
+            <label for="left-score">Score</label>
+            <button id="left-score-plus" onclick="increment('left')" type="button"
+              aria-label="Plus, incrémenter">&plus;</button>
+            <input id="left-score" type="number" name="left-score" value="0">
+            <button id="left-score-minus" onclick="decrement('left')" type="button"
+              aria-label="Moins, décrémenter">&minus;</button>
+            <button id="left-score-reset" onclick="resetScore('left')" type="button" aria-label="Zéro">0</button>
+          </div>
+          <div>
+            <label for="left-bracket">Bracket</label>
+            <select id="left-bracket" name="left-bracket">
+              <option value="">Vide</option>
+              <option value="L">Losers (L)</option>
+              <option value="W">Winners (W)</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <button id="side-swap" onclick="swap()" type="button" aria-label="Intervertir les joueurs">⮀</button>
+
+      <fieldset aria-labelledby="title-3">
+        <h2><span id="title-3">Joueur 2 (droite)</span>
+          <button id="right-side-reset" onclick="resetAll('right')" type="button"
+            aria-label="Reset (Réinitialiser)">Reset</button>
+        </h2>
+        <div class="score">
+          <div>
+            <label for="right-name">Nom du joueur</label>
+            <input id="right-name" type="text" name="right-name">
+          </div>
+          <div>
+            <label for="right-flag">Drapeau</label>
+            <select id="right-flag" name="right-flag">
+              <option value="">Vide</option>
+            </select>
+          </div>
+        </div>
+        <div class="score">
+          <div>
+            <label for="right-score">Score</label>
+            <button id="right-score-plus" onclick="increment('right')" type="button"
+              aria-label="Plus, incrémenter">&plus;</button>
+            <input id="right-score" type="number" name="right-score" value="0">
+            <button id="right-score-minus" onclick="decrement('right') " type="button"
+              aria-label="Moins, décrémenter">&minus;</button>
+            <button id="right-score-reset" onclick="resetScore('right')" type="button" aria-label="Zéro">0</button>
+          </div>
+          <div>
+            <label for="right-bracket">Bracket</label>
+            <select id="right-bracket" name="right-bracket">
+              <option value="">Vide</option>
+              <option value="L">Losers (L)</option>
+              <option value="W">Winners (W)</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="center">
+      <button id="button" type="submit">Enregistrer</button>
+      <p id="reminder">Les sources se mettent à jour automatiquement toutes les 5 secondes.<br>Sinon, rafraîchir la
+        source manuellement sur <strong>OBS</strong>.</p>
+    </div>
+  </form>
+</body>
+<script src="./renderer.js"></script>
+
+</html>

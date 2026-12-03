@@ -1,0 +1,232 @@
+{
+  "games": {
+    "Baston": [
+      {
+        "ssf2x": "Super Street Fighter 2 X"
+      },
+      {
+        "sfa3": "Street Fighter Alpha 3"
+      },
+      {
+        "sf3s": "Street Fighter 3 Third Strike"
+      },
+      {
+        "vsav": "Vampire Savior"
+      },
+      {
+        "motw": "Mark of the Wolves"
+      },
+      {
+        "breakers": "Breakers Revenge"
+      },
+      {
+        "kof2002": "King of Fighters 2002"
+      },
+      {
+        "ffsp": "Fatal Fury Special"
+      },
+      {
+        "rbff2": "Real Bout Fatal Fury 2"
+      },
+      {
+        "rbffsp": "Real Bout Fatal Fury Special"
+      },
+      {
+        "lastbld2": "Last Blade 2"
+      },
+      {
+        "ww7": "Waku Waku 7"
+      },
+      {
+        "dong": "Dong Dong Never Die"
+      }
+    ],
+    "Autres": [
+      {
+        "wj": "Windjammers"
+      },
+      {
+        "md3": "Magical Drop 3"
+      },
+      {
+        "tss": "Twinkle Star Sprites"
+      },
+      {
+        "neoturfm": "Neo Turf Masters"
+      },
+      {
+        "ssidekicks3": "Super Sidekicks 3"
+      },
+      {
+        "shoop": "Street Hoop"
+      }
+    ]
+  },
+  "flags": {
+    "Fréquents": [
+      {
+        "fr": "France"
+      },
+      {
+        "jp": "Japon"
+      },
+      {
+        "us": "USA"
+      },
+      {
+        "es": "Espagne"
+      },
+      {
+        "it": "Italie"
+      },
+      {
+        "nl": "Pays-Bas"
+      },
+      {
+        "gb": "Royaume-Uni"
+      },
+      {
+        "dz": "Algérie"
+      },
+      {
+        "ma": "Maroc"
+      }
+    ],
+    "Custom": [
+      {
+        "bou": "Bourgogne"
+      },
+      {
+        "bre": "Bretagne"
+      },
+      {
+        "cat": "Catalogne"
+      }
+    ],
+    "Autres": [
+      {
+        "eu": "Europe"
+      },
+      {
+        "de": "Allemagne"
+      },
+      {
+        "za": "Afrique du Sud"
+      },
+      {
+        "sa": "Arabie Saoudite"
+      },
+      {
+        "ar": "Argentine"
+      },
+      {
+        "au": "Australie"
+      },
+      {
+        "at": "Autriche"
+      },
+      {
+        "be": "Belgique"
+      },
+      {
+        "bo": "Bolivie"
+      },
+      {
+        "br": "Brésil"
+      },
+      {
+        "bg": "Bulgarie"
+      },
+      {
+        "ca": "Canada"
+      },
+      {
+        "cm": "Cameroun"
+      },
+      {
+        "cl": "Chili"
+      },
+      {
+        "cn": "Chine"
+      },
+      {
+        "kr": "Corée du Sud"
+      },
+      {
+        "hr": "Croatie"
+      },
+      {
+        "dk": "Danemark"
+      },
+      {
+        "ae": "Émirats arabes unis"
+      },
+      {
+        "ee": "Estonie"
+      },
+      {
+        "fi": "Finlande"
+      },
+      {
+        "hu": "Hongrie"
+      },
+      {
+        "ie": "Irlande"
+      },
+      {
+        "lv": "Lettonie"
+      },
+      {
+        "lt": "Lituanie"
+      },
+      {
+        "lu": "Luxembourg"
+      },
+      {
+        "mx": "Mexique"
+      },
+      {
+        "no": "Norvège"
+      },
+      {
+        "pl": "Pologne"
+      },
+      {
+        "pt": "Portugal"
+      },
+      {
+        "qa": "Qatar"
+      },
+      {
+        "ro": "Roumanie"
+      },
+      {
+        "sn": "Sénégal"
+      },
+      {
+        "rs": "Serbie"
+      },
+      {
+        "sg": "Singapour"
+      },
+      {
+        "se": "Suède"
+      },
+      {
+        "ch": "Suisse"
+      },
+      {
+        "tn": "Tunisie"
+      },
+      {
+        "tr": "Turquie"
+      },
+      {
+        "ua": "Ukraine"
+      },
+      {
+        "uy": "Uruguay"
+      }
+    ]
+  }
+}

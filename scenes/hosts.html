@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Zero Vital after scene</title>
+  <link rel="icon" href="./img/favicon.png" sizes="48x48" type="image/png">
+  <link rel="stylesheet" href="./css/scene.css">
+  <script src="./js/fetcher.js"></script>
+</head>
+
+<body class="bricks full">
+  <div id="layout" class="pause">
+    <h1 id="event-name" class="yellow"></h1>
+    <div id="capture" class="large"></div>
+
+    <p id="hosts" class="message"></p>
+
+    <div id="logos">
+      <div class="logo" id="logo-zv">
+        <img src="./img/logo-ZeroVital.png" alt="Zero Vital">
+        <p>www.zerovital.fr</p>
+      </div>
+
+      <div id="game" class="logo"></div>
+
+      <div class="logo" id="logo-elc">
+        <img src="./img/logo-ELC.png" alt="Extra Life café">
+        <p>
+          9 Pass. des Patriarches, 75005 Paris
+          <br>
+          www.extralifecafe.com
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+
+<script>
+  // first time after initial load
+  fetcher()
+
+  // every 5 seconds
+  setInterval(function () { fetcher() }, 5000)
+</script>
+
+</html>

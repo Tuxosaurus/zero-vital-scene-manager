@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Zero Vital versus scoreboard scene</title>
+  <link rel="icon" href="./img/favicon.png" sizes="48x48" type="image/png">
+  <link rel="stylesheet" href="./css/scoreboard.css">
+  <script src="./js/fetcher.js"></script>
+</head>
+
+<body>
+  <div id="scoreboard">
+    <div class="lifebar-left">
+      <div>
+        <div class="lifebar-flag" id="left-flag"></div>
+        <div class="lifebar-name" id="left-name"></div>
+      </div>
+
+      <div>
+        <div class="lifebar-bracket" id="left-bracket"></div>
+        <div class="lifebar-score" id="left-score"></div>
+      </div>
+    </div>
+    <div id="event">
+      <div id="event-name"></div>
+      <div id="phase">
+        <div id="event-phase"></div>
+        <div id="event-rules"></div>
+      </div>
+    </div>
+    <div class="lifebar-right">
+      <div>
+        <div class="lifebar-score" id="right-score"></div>
+        <div class="lifebar-bracket" id="right-bracket"></div>
+      </div>
+
+      <div>
+        <div class="lifebar-name" id="right-name"></div>
+        <div class="lifebar-flag" id="right-flag"></div>
+      </div>
+    </div>
+</body>
+
+<script>
+  // first time after initial load
+  fetcher('scoreboard')
+
+  // every 5 seconds
+  setInterval(function () { fetcher('scoreboard') }, 5000)
+</script>
+
+</html>

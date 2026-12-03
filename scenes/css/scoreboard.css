@@ -1,0 +1,257 @@
+:root {
+  --zv-red: #e35757;
+  --zv-yellow: #eeb015;
+  --board-w: 1440px;
+  --lifebar-h: 42px;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  outline-offset: 2px;
+}
+
+html {
+  overflow: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: arial, sans-serif;
+  text-wrap: balance;
+}
+
+#scoreboard {
+  width: var(--board-w);
+  height: calc(var(--lifebar-h) + 20px);
+  background-image: linear-gradient(to bottom, #000, transparent);
+  padding-inline: 200px;
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  opacity: 1;
+  box-sizing: border-box;
+}
+
+.lifebar-left,
+.lifebar-right {
+  overflow: hidden;
+  z-index: 2;
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: var(--lifebar-h);
+  border-block-start: 1px solid #fff9;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  transition: all 600ms;
+
+  & > div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lifebar-name {
+    display: inline-block;
+    text-wrap: nowrap;
+    overflow: hidden;
+    text-align: left;
+    text-shadow: -1px -1px 1px #fff9;
+  }
+
+  .lifebar-flag {
+    display: inline-block;
+    text-transform: uppercase;
+    line-height: 0;
+
+    img {
+      height: var(--lifebar-h);
+      aspect-ratio: 1 / 1;
+
+      &[src=""] {
+        display: none;
+      }
+    }
+  }
+
+  .lifebar-score {
+    display: flex;
+    align-items: center;
+    height: var(--lifebar-h);
+    padding-inline: 0.7rem;
+    background: #0006;
+    color: #fff;
+    opacity: 1;
+    transition: all 300ms;
+
+    @starting-style {
+      opacity: 0.5;
+      font-size: 2.5rem;
+    }
+
+    &:empty {
+      background: none;
+      padding: 0;
+    }
+  }
+
+  .lifebar-bracket {
+    display: inline-block;
+
+    &:not(:empty)::before {
+      content: "(";
+    }
+    &:not(:empty)::after {
+      content: ")";
+    }
+  }
+}
+
+.lifebar-left {
+  background: var(--zv-red);
+  background-image: linear-gradient(to left, #0003 10%, transparent);
+  padding-inline-end: 0;
+  position: relative;
+  left: -80px;
+  transform: skew(15deg);
+  box-shadow: 4px 4px 0 #000;
+
+  @starting-style {
+    transform: skew(10deg);
+    left: -65px;
+  }
+
+  .lifebar-flag {
+    border-inline-end: 1px solid #0003;
+  }
+
+  .lifebar-score {
+    text-shadow: 1px 1px 0 #0009;
+  }
+
+  .lifebar-name,
+  .lifebar-bracket {
+    text-align: right;
+    text-shadow: 1px -1px 0 #fff9;
+  }
+}
+
+.lifebar-right {
+  background: var(--zv-yellow);
+  background-image: linear-gradient(to right, #0003 10%, transparent);
+  padding-inline-start: 0;
+  position: relative;
+  left: 80px;
+  transform: skew(-15deg);
+  box-shadow: -4px 4px 0 #000;
+
+  @starting-style {
+    transform: skew(-10deg);
+    left: 65px;
+  }
+
+  .lifebar-flag {
+    border-inline-start: 1px solid #0003;
+  }
+
+  .lifebar-score {
+    text-shadow: -1px 1px 0 #0009;
+  }
+
+  .lifebar-name,
+  .lifebar-bracket {
+    text-align: right;
+    text-shadow: 1px -1px 0 #fff9;
+  }
+}
+
+#event {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--board-w);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+
+  #event-name {
+    position: relative;
+    margin: 0 auto;
+    max-width: 600px;
+    min-width: 130px;
+    min-height: 22px;
+    padding: 4px 16px;
+    font-size: 0.7rem;
+    background: #000;
+    color: var(--zv-yellow);
+    text-transform: uppercase;
+  }
+
+  #event-name::before,
+  #event-name::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: -8px;
+    width: 20px;
+    height: 100%;
+    background: #000;
+    transform: skew(-25deg);
+  }
+
+  #event-name::after {
+    left: auto;
+    right: -8px;
+    transform: skew(25deg);
+  }
+}
+
+#phase {
+  margin: 0 auto;
+  width: 240px;
+  padding-block-end: 2px;
+  background: #000;
+  color: #fff;
+  border: #000 2px solid;
+  border-block-start: 0;
+  border-radius: 2px;
+  min-width: 240px;
+  text-align: center;
+  z-index: 1;
+
+  #event-name {
+    min-height: 1rem;
+    font-size: 0.9rem;
+  }
+
+  #event-rules {
+    min-height: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+.updated {
+  animation: update 300ms ease-in;
+}
+
+@keyframes update {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

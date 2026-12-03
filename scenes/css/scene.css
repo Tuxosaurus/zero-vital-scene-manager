@@ -1,0 +1,368 @@
+:root {
+  --zv-red: #e35757;
+  --zv-yellow: #eeb015;
+  --green-screen: #4b4;
+  --text-shadow: 0 0 2px #000, 0 0 2px #000, 2px 2px 0 #000;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  outline-offset: 2px;
+}
+
+html {
+  overflow: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+.red {
+  color: var(--zv-red);
+  text-shadow: var(--text-shadow);
+}
+
+.yellow {
+  color: var(--zv-yellow);
+  text-shadow: var(--text-shadow);
+}
+
+.bricks {
+  position: relative;
+  color: #fff;
+
+  &:before {
+    z-index: -1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    width: 100%;
+    height: 100vh;
+    /* https://css-pattern.com/brick/ */
+    --s: 90px; /* control the size*/
+    --c1: #ab4a2c;
+    --c2: #342027;
+    --g: conic-gradient(at 94% 44%, transparent 75%, var(--c1) 0);
+    background:
+      radial-gradient(#f993, #0001),
+      url(../img/noise.svg),
+      var(--g),
+      url(../img/noise.svg),
+      var(--g) var(--s) var(--s) var(--c2);
+    background-size: calc(2 * var(--s)) calc(2 * var(--s));
+    filter: brightness(80%) contrast(140%);
+    rotate: 1.1deg;
+    scale: 1.1;
+  }
+
+  &:after {
+    z-index: -1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    width: 100%;
+    height: 100vh;
+    background-image: radial-gradient(circle at 70% 10%, transparent 30%, #f335 45%, #0029 60%);
+  }
+
+  &.full:after {
+    width: 200%;
+    animation: sweep 30s ease-out alternate infinite;
+  }
+}
+
+.transition {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &.bricks {
+    &:before {
+      animation: trans 1600ms ease-out alternate forwards;
+    }
+
+    &:after {
+      display: none;
+    }
+  }
+
+  .logo {
+    animation: fadeInOut 1600ms linear forwards;
+  }
+}
+
+body {
+  font-family: arial, sans-serif;
+  text-wrap: balance;
+}
+
+#layout {
+  width: 1920px;
+  height: 1080px;
+  display: grid;
+
+  &.versus {
+    grid-template-columns: [capture] 1440px [sidebar] auto;
+  }
+
+  &.pause {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+#capture {
+  background-color: var(--green-screen);
+}
+
+.versus #capture {
+  width: 1440px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.pause #capture {
+  width: 40vw;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  border: 5px solid #322;
+  border-color: #322 #655 #655 #322;
+
+  &.large {
+    width: 60vw;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+#sidebar {
+  overflow: hidden;
+  padding: 1rem;
+  height: 100vh;
+  border-inline-start: 5px solid #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#webcam {
+  background-color: var(--green-screen);
+  position: relative;
+  border: 5px solid #322;
+  border-color: #322 #655 #655 #322;
+  width: 420px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  text-align: center;
+}
+
+#hosts {
+  &:empty {
+    display: none;
+  }
+}
+
+.versus #hosts {
+  position: absolute;
+  top: 105%;
+  right: 0;
+  width: 100%;
+}
+
+h1,
+p {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #0008;
+  border-radius: 2px;
+  text-shadow: 2px 2px 0 #000;
+  text-align: center;
+
+  &.message {
+    margin: 0 auto;
+    padding: 0.5rem 5rem;
+    border-radius: 4px;
+    font-size: 2rem;
+  }
+
+  &:empty {
+    display: none;
+  }
+}
+
+h1 {
+  min-height: 5rem;
+  font-size: 3rem;
+
+  &:empty {
+    display: block;
+    background: none;
+  }
+}
+
+#game {
+  width: 100%;
+  text-align: center;
+
+  img {
+    max-height: 230px;
+    max-width: 100%;
+    filter: drop-shadow(4px 4px 1px #000);
+  }
+
+  img[src*="sfa3"],
+  img[src*="ffsp"] {
+    filter: none;
+  }
+
+  img[src*="motw"],
+  img[src*="dong"],
+  img[src*="neoturfm"],
+  img[src*="tss"],
+  img[src*="ww7"] {
+    filter: drop-shadow(0px 0px 3px #fff);
+  }
+
+  img[src*="kof2002"] {
+    border-radius: 4px;
+    filter: drop-shadow(0px 6px 1px #000);
+  }
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  text-align: center;
+
+  img {
+    max-height: 230px;
+    max-width: 100%;
+  }
+}
+
+.pause #logos {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 5vw;
+  width: 70%;
+  margin: 0 auto 2rem;
+
+  & > .logo {
+    max-width: 300px;
+  }
+}
+
+.versus #logos {
+  width: 80%;
+  height: 100%;
+  max-height: 300px;
+  position: relative;
+  background-image: radial-gradient(#fff2 30%, transparent 70%);
+}
+
+.versus .logo {
+  animation: switch 30s infinite;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.versus #logo-elc {
+  animation: switch 30s 15s infinite;
+}
+
+.updated {
+  animation: update 300ms ease-in;
+}
+
+@keyframes update {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes switch {
+  0% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    left: -50vw;
+  }
+
+  100% {
+    left: 0;
+  }
+}
+
+@keyframes trans {
+  0% {
+    scale: 2.5;
+    rotate: -40deg;
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    scale: 1.1;
+    rotate: 1.1deg;
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    scale: 1.5;
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  70% {
+    scale: 0.9;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
