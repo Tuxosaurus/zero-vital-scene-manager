@@ -116,11 +116,15 @@ body {
   }
 }
 
-#capture {
+#capture,
+#webcam,
+#preview {
   background-color: var(--green-screen);
 }
 
 .versus #capture {
+  position: relative;
+  overflow: hidden;
   width: 1440px;
   height: auto;
   aspect-ratio: 4 / 3;
@@ -131,13 +135,18 @@ body {
   height: auto;
   aspect-ratio: 4 / 3;
   margin: 0 auto;
-  border: 5px solid #322;
-  border-color: #322 #655 #655 #322;
 
   &.large {
     width: 60vw;
     aspect-ratio: 16 / 9;
   }
+}
+
+.pause #capture,
+#webcam,
+#preview {
+  border: 5px solid #322;
+  border-color: #322 #655 #655 #322;
 }
 
 #sidebar {
@@ -151,11 +160,14 @@ body {
   align-items: center;
 }
 
+#preview {
+  width: 420px;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
 #webcam {
-  background-color: var(--green-screen);
   position: relative;
-  border: 5px solid #322;
-  border-color: #322 #655 #655 #322;
   width: 420px;
   height: auto;
   aspect-ratio: 16 / 9;
