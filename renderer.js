@@ -32,6 +32,9 @@ fetchConfig("./config-index.json").then((config) => {
       }
     }
   }
+
+  // then prefill with existing values
+  prefillForm()
 })
 
 // create config-scene.json file upon form submition
@@ -76,7 +79,7 @@ const prefillForm = async () => {
   const configFile = await configFiles.readConfigFile()
 
   if (configFile != "") {
-    const config = JSON.parse(configFile)
+    const config = await JSON.parse(configFile)
 
     for (let [key, value] of Object.entries(config)) {
       const elt = document.getElementById(key)
@@ -84,16 +87,18 @@ const prefillForm = async () => {
       if (elt) {
         if (elt.nodeName === "SELECT") {
           const option = elt.querySelector(`option[value="${value ?? ""}"]`)
-          option.selected = true
+          if (option) {
+            option.selected = true
+          }
         } else {
           elt.setAttribute("value", value ?? "")
         }
       }
     }
+  } else {
+    console.log("config-scene.json is either missing or couldn’t be read.")
   }
 }
-
-prefillForm()
 
 // increment score
 function increment(side) {
